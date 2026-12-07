@@ -362,7 +362,7 @@ button:focus-visible {
   transition: background 350ms ease;
 }
 
-.game-frame > :not(.yurt-background):not(.turn-flash):not(.damage-number):not(.damage-slashes):not(.attack-lunge):not(.equipment-flight):not(.tutorial-tip):not(.overlay) {
+.game-frame > :not(.yurt-background):not(.turn-flash):not(.damage-number):not(.damage-slashes):not(.attack-lunge):not(.equipment-flight):not(.tutorial-tip):not(.overlay):not(.round-transition) {
   position: relative;
   z-index: 2;
 }
@@ -966,6 +966,26 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
   text-transform: uppercase;
 }
 
+.hearth-meter {
+  position: absolute;
+  z-index: 6;
+  right: 16%;
+  bottom: -4px;
+  left: 16%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #3e332b;
+}
+.hearth-meter i {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--fire-level, 1));
+  transform-origin: left;
+  background: linear-gradient(90deg, #b5532a, #f4c47e);
+  transition: transform 260ms ease-out;
+}
+
 .light-weak .bonfire-image { opacity: 0.78; transform: scale(0.9); }
 .light-embers .bonfire-image { opacity: 0.52; transform: scale(0.78); }
 .light-dark .bonfire-image { opacity: 0.2; transform: scale(0.62); filter: saturate(0.5) brightness(0.58); }
@@ -1029,7 +1049,7 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
-  align-items: end;
+  align-items: stretch;
 }
 
 .game-card.table-card {
@@ -1154,10 +1174,7 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
 .dealer-scene > img { animation: witch-breathe 5.4s ease-in-out infinite alternate; }
 .dealer-shade { animation: witch-shadow 5.5s ease-in-out infinite alternate; }
 .draw-pile { animation: deck-breathe 3.1s ease-in-out infinite; }
-.table-card { animation: deal-card 520ms cubic-bezier(.16,.8,.28,1) both; }
-.table-card:nth-child(2) { animation-delay: 55ms; }
-.table-card:nth-child(3) { animation-delay: 110ms; }
-.table-card:nth-child(4) { animation-delay: 165ms; }
+.table-card { animation: deal-card 310ms cubic-bezier(.16,.8,.28,1); }
 .table-card.selected-card { z-index: 12; animation: choose-card 880ms cubic-bezier(.15,.75,.2,1) both; }
 .table-card.selected-card.kind-weapon,
 .table-card.selected-card.kind-armor,
@@ -1181,14 +1198,14 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
 }
 
 @keyframes deal-card {
-  from { opacity: 0; transform: translate(45px, -34px) rotate(8deg) scale(0.78); }
-  to { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+  from { opacity: 0.55; transform: translate(12px, -12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes choose-card {
-  0% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
-  42% { opacity: 1; transform: translateY(-13px) scale(1.08); filter: brightness(1.45) saturate(1.25); }
-  100% { opacity: 0; transform: translateY(22px) scale(0.72) rotate(-5deg); filter: brightness(0.55); }
+  0% { transform: scale(0.98); }
+  22%, 70% { transform: translateY(-4px) scale(1.015); }
+  100% { transform: none; }
 }
 @keyframes equip-card-flight { 0% { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: brightness(1); } 38% { opacity: 1; transform: translateY(-10px) scale(1.1) rotate(-3deg); filter: brightness(1.7) saturate(1.35); } 100% { opacity: 0; transform: translateY(145px) scale(0.36) rotate(12deg); filter: brightness(0.7); } }
 @keyframes threat-breathe { from { transform: scale(1.01); filter: saturate(0.86) contrast(1.08) brightness(1.02); } to { transform: scale(1.08); filter: saturate(1) contrast(1.16) brightness(1.16); } }
@@ -1507,6 +1524,25 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
 
 .round-report-overlay { z-index: 73; }
 .round-report-panel { width: min(100%, 360px); }
+.round-door-art {
+  height: clamp(65px, 14svh, 130px);
+  margin-bottom: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(227, 214, 182, 0.18);
+  border-radius: 6px;
+  background: #0c100f;
+}
+.round-door-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  animation: reveal-round-door 540ms ease-out both;
+}
+@keyframes reveal-round-door {
+  from { opacity: 0.25; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
 .round-report-panel > p:not(.eyebrow) { margin-bottom: 12px; }
 .round-stats { grid-template-columns: 1fr 1fr; gap: 8px 13px; }
 .complete-actions { display: grid; gap: 8px; margin-top: 18px; }
@@ -1649,12 +1685,39 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
 .play-screen .table-heading { margin-bottom: 4px; font-size: 0.5rem; }
 .play-screen .card-table { gap: 4px; }
 .play-screen .game-card.table-card,
-.play-screen .empty-table-slot { min-height: clamp(112px, 20svh, 142px); }
-.play-screen .game-card.table-card { padding: 4px 3px; }
-.play-screen .table-card .card-art { height: clamp(41px, 7.5svh, 56px); }
-.play-screen .table-card .card-copy strong { font-size: clamp(0.57rem, 1.75svh, 0.68rem); }
-.play-screen .table-card .card-copy small { font-size: 0.44rem; line-height: 1.1; }
-.play-screen .table-card .forecast { padding-top: 3px; font-size: 0.42rem; line-height: 1.05; }
+.play-screen .empty-table-slot { min-height: 152px; }
+.play-screen .game-card.table-card { gap: 5px; padding: 6px; }
+.play-screen .table-card .card-art {
+  width: 100%;
+  height: clamp(60px, 12svh, 107px);
+  border-radius: 4px;
+}
+.play-screen .table-card .card-art img { object-position: 50% 28%; }
+.play-screen .table-card .card-copy strong { font-size: 0.85rem; line-height: 1.13; }
+.play-screen .table-card .card-copy small { font-size: 0.69rem; line-height: 1.25; }
+.play-screen .table-card .forecast {
+  padding: 4px 2px 0;
+  border-top: 1px solid rgba(227, 214, 182, 0.22);
+  color: #f4d4a4;
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+.play-screen .table-card.selected-card {
+  border-color: #f2bb77;
+  box-shadow: 0 0 0 1px #f2bb77, 0 0 20px rgba(218, 137, 65, 0.3);
+}
+.play-screen .table-card:focus-visible {
+  outline: 2px solid #f2bb77;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .play-screen .card-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 561px) {
+  .play-screen .game-frame { width: min(100%, 690px); padding-inline: 16px; }
+}
 .play-screen .player-board {
   grid-template-columns: 1fr 94px 1fr;
   grid-template-rows: repeat(2, clamp(45px, 7.7svh, 58px));
@@ -1679,7 +1742,7 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
 .play-screen .attributes { gap: 3px; margin-bottom: 0; }
 .play-screen .attributes span { font-size: 0.48rem; }
 .play-screen .attributes strong { font-size: 0.7rem; }
-.game-frame.is-resolving .table-card { filter: saturate(0.72) brightness(0.9); }
+.game-frame.is-resolving .table-card:not(.selected-card) { filter: saturate(0.72); }
 
 /* Свет очага теперь непосредственно влияет на видимость игрового стола. */
 .play-screen .game-frame,
@@ -1700,10 +1763,7 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
   border-color: rgba(125, 77, 53, 0.3);
   background: linear-gradient(rgba(255,255,255,0.01), rgba(0,0,0,0.26)), #251714;
 }
-.light-weak .table-card,
-.light-weak .game-frame.is-resolving .table-card { filter: brightness(0.72) saturate(0.68); }
-.light-weak .table-card .card-copy { opacity: 0.82; }
-.light-weak .table-card .forecast { opacity: 0.72; }
+.light-weak .table-card .card-art { filter: brightness(0.76) saturate(0.78); }
 
 .light-embers .game-frame {
   box-shadow: inset 0 0 105px 24px rgba(0, 0, 0, 0.72), 0 0 95px rgba(0, 0, 0, 0.9);
@@ -1717,11 +1777,7 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
   background: linear-gradient(rgba(0,0,0,0.16), rgba(0,0,0,0.45)), #150f0e;
   box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.76), 0 12px 28px rgba(0, 0, 0, 0.54);
 }
-.light-embers .table-card,
-.light-embers .game-frame.is-resolving .table-card { filter: brightness(0.43) saturate(0.35) contrast(1.12); }
-.light-embers .table-card .card-copy { opacity: 0.62; filter: blur(0.35px); }
-.light-embers .table-card .forecast { opacity: 0.36; }
-.light-embers .table-card .card-art { opacity: 0.68; }
+.light-embers .table-card .card-art { filter: brightness(0.53) saturate(0.58); }
 
 .light-dark .game-frame {
   background: #030403;
@@ -1738,12 +1794,8 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
   background: #070807;
   box-shadow: inset 0 0 58px #000, 0 14px 34px rgba(0, 0, 0, 0.82);
 }
-.light-dark .table-card,
-.light-dark .game-frame.is-resolving .table-card { filter: brightness(0.24) saturate(0.12) contrast(1.3); }
-.light-dark .table-card .card-art { opacity: 0.4; filter: blur(0.65px); }
-.light-dark .table-card .card-copy { opacity: 0.3; filter: blur(1.25px); }
-.light-dark .table-card .forecast { opacity: 0.16; filter: blur(1.1px); }
-.light-dark .table-heading { opacity: 0.38; }
+.light-dark .table-card .card-art { filter: brightness(0.28) saturate(0.22); }
+.light-dark .table-card .forecast { color: var(--bone-dim); }
 .light-dark .empty-table-slot { opacity: 0.22; }
 .light-dark .fire-logs b { background: #2b1b16; box-shadow: none; }
 
@@ -1764,6 +1816,8 @@ button.game-card:active { transform: translateY(2px) scale(0.98); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .play-screen .table-card.selected-card { animation: none; }
+
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
