@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 type Phase = "menu" | "intro" | "nightIntro" | "play" | "deal" | "complete" | "dead";
 type Side = "left" | "right";
@@ -1217,7 +1217,10 @@ export default function Home() {
   }
 
   return (
-    <main className={`game-shell play-screen light-${lightState}`}>
+    <main
+      className={`game-shell play-screen light-${lightState}`}
+      style={{ "--fire-level": stats.maxFire > 0 ? stats.fire / stats.maxFire : 0 } as CSSProperties}
+    >
       <section className={`game-frame ${damageTaken > 0 ? "is-hit" : ""} ${isResolving ? "is-resolving" : ""}`} aria-label="Игровой экран Қара Дала">
         <div className="yurt-background play-yurt" aria-hidden="true"><img src="./images/yurt-interior.webp" alt="" /></div>
         <div key={turn} className={`turn-flash flash-${actionEffect}`} aria-hidden="true" />
@@ -1260,6 +1263,7 @@ export default function Home() {
             <img className="bonfire-image" src="./images/real-bonfire-cutout.png" alt="" aria-hidden="true" />
             <span className="fire-sparks" aria-hidden="true"><i /><i /><i /><i /></span>
             <span className="fire-caption"><strong>{stats.fire}</strong><small>/{stats.maxFire} · огонь</small></span>
+            <span className="hearth-meter" aria-hidden="true"><i /></span>
           </div>
           <div className={`draw-pile ${reserveCount === 0 ? "empty" : ""}`} aria-label={`В закрытой колоде ${reserveCount} карт`}>
             <i /><i /><i />
@@ -1358,6 +1362,7 @@ export default function Home() {
         {roundReport && (
           <div className="overlay round-report-overlay" role="dialog" aria-modal="true" aria-labelledby="round-report-title">
             <div className="modal-panel round-report-panel">
+              <div className="round-door-art" aria-hidden="true"><img src="./images/yurt-exit.webp" alt="" /></div>
               <p className="eyebrow">До рассвета {MAX_ROUNDS - roundReport.completedRound} круга</p>
               <h2 id="round-report-title">Круг {roundReport.completedRound} пройден</h2>
               <p>Дверь закрылась за спиной. Мыстан кемпір уже выкладывает новую кошму.</p>
