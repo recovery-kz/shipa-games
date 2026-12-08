@@ -383,7 +383,7 @@ async function mdone(m){cl();save();if(m.fire)flare();hud();if(pend){removeCard(
 /* ---------- voice-over (optional files) ---------- */
 let VOA=null;function stopVO(){if(VOA){try{VOA.pause()}catch(e){}VOA=null}duckVO(0)}
 function duckVO(on){try{if(LB&&AC)LB.gain.setTargetAtTime(on?.3:1,AC.currentTime,.15)}catch(e){}}
-function vo(key){stopVO();if(!aon)return;try{const a=new Audio('vo/'+(LG||'ru')+'/'+key+'.mp3');a.volume=.95;VOA=a;a.onplaying=()=>duckVO(1);a.onended=a.onerror=()=>{if(VOA===a){VOA=null;duckVO(0)}};a.play().catch(()=>{})}catch(e){}}
+const VOICE=false;function vo(key){stopVO();if(!VOICE||!aon)return;try{const a=new Audio('vo/'+(LG||'ru')+'/'+key+'.mp3');a.volume=.95;VOA=a;a.onplaying=()=>duckVO(1);a.onended=a.onerror=()=>{if(VOA===a){VOA=null;duckVO(0)}};a.play().catch(()=>{})}catch(e){}}
 /* ---------- modes: endless & daily ---------- */
 let mode='camp',DAYKEY='',PKS=null,RUN={nights:0,kills:0,bosses:0},LASTRUN='';
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
