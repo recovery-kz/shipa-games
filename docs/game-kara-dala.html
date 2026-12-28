@@ -1,124 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Қара Дала — Dark Steppe</title>
-<meta name="claude:search" content="Страница игры «Қара Дала» (Dark Steppe) студии SHIPA GAMES, карточного рогалика по казахскому фольклору: сюжет, скриншоты, правила, существа и режимы. На русском, казахском и английском.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="«Қара Дала» (Dark Steppe) — карточный рогалик по мотивам казахского фольклора.">
-<meta property="og:title" content="Қара Дала — Dark Steppe">
-<meta property="og:description" content="Карточный рогалик по мотивам казахского фольклора.">
-<meta property="og:image" content="https://recovery-kz.github.io/shipa-games/media/og.jpg">
-<link rel="icon" href="media/mark.png">
-<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css">
+<title>SHIPA GAMES — новый адрес</title>
+<link rel="canonical" href="https://shipagames.github.io/game-kara-dala.html">
+<meta http-equiv="refresh" content="0;url=https://shipagames.github.io/game-kara-dala.html">
 </head>
 <body>
-<style>
-.game{background:var(--earth);color:var(--cream)}
-.title{font:600 clamp(34px,4vw,50px)/1.08 Cormorant,Georgia,serif;color:var(--gold)}
-.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:end;max-width:1240px;margin:auto}
-.intro .m{align-self:end;background:radial-gradient(closest-side,#7a3a12aa,#0000);-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
-.intro .m img{width:100%;max-width:500px;margin:auto}
-.intro .title{font-size:clamp(60px,8.4vw,116px);line-height:.95}
-.intro .sub{font:500 25px Cormorant,Georgia,serif;margin:6px 0 24px}
-.intro p+p{margin-top:14px}
-.intro .row{margin-top:28px}
-.game .band:first-child{padding-bottom:0}
-.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);max-width:1240px;margin:auto}
-figure{margin:0}
-.shots img{border-radius:20px;border:1px solid #6b4b25;width:100%}
-figcaption{margin-top:14px;font-size:16px;line-height:1.45}
-@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.intro .m{order:-1}.intro .m img{max-width:340px}.shots{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.shots img{border-radius:14px}}
-</style>
-<section class="game" id="game">
-<header>
-    <a class="brand" href="./"><img src="media/mark.png" alt="">SHIPA GAMES</a>
-    <nav><a href="./#projects" data-k="n1">Игры и приложения</a><a href="./#contact" data-k="n4">Контакты</a></nav>
-    <div class="lang" role="group" aria-label="Язык / Тіл / Language"><button data-l="ru">RU</button><button data-l="kk">ҚАЗ</button><button data-l="en">EN</button></div>
-  </header>
-  <div class="band"><div class="intro">
-    <div class="m"><img src="media/mystan.webp" width="520" height="693" alt="Мыстан кемпір"></div>
-    <div>
-      <h1 class="title">Қара Дала</h1>
-      <p class="sub" data-k="gs">Мрачная степь · Dark Steppe</p>
-      <p data-k="g1">Ты очнулся у чужого очага в юрте старухи Мыстан кемпір. Снаружи буран, а в темноте бродят существа из казахского фольклора. Старуха обещает показать, где твой брат, если ты пройдёшь пять ночей.</p>
-      <p data-k="g2">Каждая ночь — пять кругов. Карты лежат кольцом вокруг костра, и каждый шаг — выбор между двумя: принять бой, подбросить топлива, взять оружие или вернуть кусок прошлого.</p>
-      <div class="row"><a class="btn gold" href="https://recovery-kz.github.io/shipa-games/kara-dala/" data-k="b2">Играть в браузере</a><span data-k="soon">Скоро в Google Play</span></div>
-    </div>
-  </div></div>
-  <div class="band"><div class="shots">
-    <figure><img loading="lazy" src="media/s-ring.webp" width="618" height="1236" alt=""><figcaption data-k="s1">Кольцо карт вращается вокруг костра. Доступны две ближние.</figcaption></figure>
-    <figure><img loading="lazy" src="media/s-dark.webp" width="618" height="1236" alt=""><figcaption data-k="s2">Огонь слабеет, и карт видно всё меньше.</figcaption></figure>
-    <figure><img loading="lazy" src="media/s-shop.webp" width="618" height="1236" alt=""><figcaption data-k="s3">Между кругами торговец меняет монеты на отвар и саксаул.</figcaption></figure>
-    <figure><img loading="lazy" src="media/s-menu.webp" width="618" height="1236" alt=""><figcaption data-k="s4">Мыстан кемпір ждёт у очага начала ночи.</figcaption></figure>
-  </div></div>
-</section>
-
-<style>
-.rules{background:var(--gold);color:#1d1107}
-.rules h2{font:700 clamp(34px,4vw,50px)/1.05 Cormorant,Georgia,serif;margin-bottom:36px}
-.rules dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}
-.rules dt{font:700 29px/1.1 Cormorant,Georgia,serif;margin-bottom:10px}
-.rules dd{margin:0}
-@media(max-width:820px){.rules dl{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="rules band"><div class="wrap">
-  <h2 data-k="r0">Огонь — это свет, и он кончается</h2>
-  <dl>
-    <div><dt data-k="r1">Береги костёр</dt><dd data-k="r1p">Почти каждый шаг тратит огонь. Чем он слабее, тем меньше ты видишь и тем опаснее темнота вокруг юрты.</dd></div>
-    <div><dt data-k="r2">Считай удары</dt><dd data-k="r2p">Подсказка над картой заранее показывает твой удар и ответ врага. Оружие, тұмар и шапан меняют расклад, но смена вещи стоит хода.</dd></div>
-    <div><dt data-k="r3">Реши, что помнить</dt><dd data-k="r3p">Воспоминание можно сохранить, сжечь ради огня или отдать старухе. От этого зависит, чем закончится история.</dd></div>
-  </dl>
-</div></section>
-
-<style>
-.cr{background:#0d0805;color:var(--cream)}
-.cr .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 60px;align-items:end;margin-bottom:44px}
-.cr h2,.modes h2{font:600 clamp(34px,4vw,50px)/1.08 Cormorant,Georgia,serif;color:var(--gold)}
-.beasts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(16px,2.2vw,28px)}
-.beasts img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-.beasts h3{font:700 27px/1.1 Cormorant,Georgia,serif;color:var(--gold);margin:16px 0 8px}
-.beasts p{font-size:16px;line-height:1.5}
-.cr .more{margin-top:32px}
-@media(max-width:1000px){.beasts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.cr .head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.beasts{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="cr band" id="creatures"><div class="wrap">
-  <div class="head"><h2 data-k="c0">Кто бродит вокруг юрты</h2><p data-k="c1">В книге преданий 29 существ. Встретив любое, можно прочесть, что о нём рассказывали. Вот восемь из них.</p></div>
-  <div class="beasts">
-    <article><img loading="lazy" src="media/c-zhez.webp" alt=""><h3 data-k="zhez">Жезтырнақ</h3><p data-k="zhezp">В казахских сказках Жезтырнақ («Медный коготь») — злая колдунья с медными ногтями, людоедка, которая заманивает героя ласковыми речами. Победить её можно хитростью, а не силой.</p></article>
-    <article><img loading="lazy" src="media/c-azh.webp" alt=""><h3 data-k="azh">Айдаһар</h3><p data-k="azhp">Айдаһар — дракон-змей казахских сказок и эпосов. Он стережёт источники и требует жертву: пока он не убит, народ остаётся без воды. Это образ грозной силы, которую побеждает только герой.</p></article>
-    <article><img loading="lazy" src="media/c-deu.webp" alt=""><h3 data-k="deu">Дәу</h3><p data-k="deup">Дәу — великан казахских сказок; само слово пришло из персидского «див». Он огромен и страшно силён, но обычно простоват: героя спасает хитрость. Топот дәу слышен за версту.</p></article>
-    <article><img loading="lazy" src="media/c-obyr.webp" alt=""><h3 data-k="obyr">Обыр</h3><p data-k="obyrp">Обыр — упырь тюркских поверий: колдун или ведьма, пьющие кровь и жизненную силу. В сказках встречается как злой колдун или старуха, высасывающая жизнь. От него, как считалось, оберегают огонь, молитва и железо.</p></article>
-    <article><img loading="lazy" src="media/c-su.webp" alt=""><h3 data-k="su">Су иесі</h3><p data-k="sup">Су иесі — «хозяин воды»: по казахским поверьям, у каждой стихии есть свой хозяин. Воду берегут: её не сорят, в неё не плюют. Разгневанный хозяин воды может утопить, а тому, кто почтил его, помогает.</p></article>
-    <article><img loading="lazy" src="media/c-mangurt.webp" alt=""><h3 data-k="mangurt">Мәңгүрт</h3><p data-k="mangurtp">Мәңгүрт — человек, лишённый памяти. По легенде, пленнику надевали на выбритую голову сырую шкуру верблюда: она сохла, стягивала череп, и он забывал род, имя, мать. Он становился безвольным рабом. Это страшная история о том, что значит потерять себя; её знают по всей степи.</p></article>
-    <article><img loading="lazy" src="media/c-umai.webp" alt=""><h3 data-k="umai">Ұмай ана</h3><p data-k="umaip">Ұмай ана — в тюркской традиции светлая покровительница детей, матерей и очага, одно из древнейших божеств. К ней обращались за защитой рожениц и младенцев. Здесь она искажена холодом и тьмой: колыбельная убаюкивает так, что отнимает силы.</p></article>
-    <article><img loading="lazy" src="media/c-orman.webp" alt=""><h3 data-k="orman">Орман иесі</h3><p data-k="ormanp">Орман иесі — «хозяин леса». Казахи верили, что у каждого места, будь то озеро, роща или гора, есть невидимый хозяин, которому нужно оказывать почтение. Он не любит тех, кто ломает деревья без нужды и шумит. Рассерженный хозяин запутывает тропы и тянет тепло.</p></article>
-  </div>
-  <a class="more" href="https://t.me/ayel_kz/55" rel="noopener" data-k="tg">Больше легенд и историй — в Telegram-канале Ayel</a>
-</div></section>
-
-<style>
-.modes{background:var(--earth);color:var(--cream)}
-.modes h2{margin-bottom:28px}
-.modes li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 40px;padding:24px 0;border-top:1px solid #59401f;align-items:baseline}
-.modes ul{list-style:none;margin:0;padding:0}
-.modes b{font:700 30px/1.1 Cormorant,Georgia,serif}
-@media(max-width:700px){.modes li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="modes band" id="modes"><div class="wrap">
-  <h2 data-k="m0">Три способа пройти степь</h2>
-  <ul>
-    <li><b data-k="m1">История</b><p data-k="m1p">Пять ночей, поиски брата и несколько концовок. Между ночами выбираешь перк, который остаётся с тобой.</p></li>
-    <li><b data-k="m2">Бесконечная степь</b><p data-k="m2p">Ночь за ночью без финала. Враги крепнут, а шанс один: когда огонь погаснет, забег окончен.</p></li>
-    <li><b data-k="m3">Ежедневный забег</b><p data-k="m3p">Сегодня у всех одни и те же карты. Сравните счёт с друзьями.</p></li>
-  </ul>
-  <p style="padding-top:24px;border-top:1px solid #59401f;max-width:none" data-k="m4">Играть можно на русском, казахском и английском.</p>
-</div></section>
-
-<footer><div class="wrap"><span>© 2026 SHIPA GAMES</span><span data-mail></span><a href="privacy.html" data-k="pp">Политика конфиденциальности</a></div></footer>
-<script src="site.js"></script>
+<h1>SHIPA GAMES переехал</h1>
+<p><a href="https://shipagames.github.io/game-kara-dala.html">Открыть страницу на новом сайте</a></p>
 </body>
 </html>
